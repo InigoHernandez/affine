@@ -2,6 +2,14 @@
 
 What changed for whoever plays AFFINE, newest first.
 
+## 2026-11-24: printed marks
+
+- **Site:** printed marks on the page and the manual, in the skin's colours: katakana, a catalogue code, a spec
+  line and a barcode beside each section's number; a label on the hero's floor with crop marks in its corners; two
+  running bands of AFFINE's words (they pause under the pointer and hold still with reduced motion); each manual page
+  with its katakana and its code (AFF/M01 …).
+- **Fix:** Status has one change log button (the manual's), not two.
+
 ## 2026-11-18: 0.3 tested on an FM-1, a manual
 
 - **Hub:** 0.3 passed the Firmware Hub's tests on an FM-1 (from V15, from Demake, out to MONO2K from the Hub, an

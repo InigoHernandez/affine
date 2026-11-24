@@ -3,6 +3,20 @@
 window.AFF_KINDS = {"release": "Releases", "play": "Playing", "sound": "Sound", "screen": "Screen", "fixes": "Fixes", "web": "Website", "docs": "Docs"};
 window.AFF_CHANGES = [
  {
+  "date": "2026-11-24",
+  "title": "printed marks",
+  "items": [
+   [
+    "web",
+    "Printed marks on the page and the manual, in the skin's colours: katakana, a catalogue code, a spec line and a barcode beside each section's number; a label on the hero's floor with crop marks in its corners; two running bands of AFFINE's words (they pause under the pointer and hold still with reduced motion); each manual page with its katakana and its code (AFF/M01 …)."
+   ],
+   [
+    "fixes",
+    "Status has one change log button (the manual's), not two."
+   ]
+  ]
+ },
+ {
   "date": "2026-11-18",
   "title": "0.3 tested on an FM-1, a manual",
   "items": [

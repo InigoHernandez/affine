@@ -15,7 +15,7 @@
 <script>try { const s = +localStorage.getItem("affine.skin"); if (s > 0 && s < 5) document.documentElement.dataset.skin = s; } catch (e) {}</script>
 <link rel="icon" href="gem.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/mono2k-font.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body class="noscript-all">
 <div class="rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -74,7 +74,7 @@
 
 <!-- ============================================================================================= start here -->
 <article id="introduction" data-group="Start here">
-  <h1 class="display">Start here</h1>
+  <h1 class="display" data-kana="スタート">Start here</h1>
   <p class="sub">AFFINE turns the M-VAVE FM-1 into a jungle break chopper: Amens on the keys, an effect under every key, and a PS1-era sound chip after it all.</p>
   <figure class="panelfig"><div class="map__dev"><svg id="intro-svg" viewBox="0 0 1000 640" role="img" aria-label="The FM-1's panel"></svg><canvas class="map__lcd" width="240" height="240" data-shot="screens/home.png" aria-hidden="true"></canvas></div></figure>
   <h2 class="title">Play it, page by page</h2>
@@ -99,7 +99,7 @@
 </article>
 
 <article id="install" data-group="Start here">
-  <h1 class="display">Install</h1>
+  <h1 class="display" data-kana="インストール">Install</h1>
   <p class="sub">From the installer, over USB, in Chrome or Edge. Or try it in the browser first.</p>
   <ol class="steps">
     <li>Back up what your FM-1 holds, with the firmware it runs now. Installing another firmware is at your own risk.</li>
@@ -124,7 +124,7 @@
 </article>
 
 <article id="browser" data-group="Start here">
-  <h1 class="display">In the browser</h1>
+  <h1 class="display" data-kana="ブラウザ">In the browser</h1>
   <p class="sub">The same firmware runs on the <a href="./#play">site's FM-1</a>. Press Start, then play it with the mouse or the keys.</p>
   <table class="tbl">
     <thead><tr><th>Keys</th><th>On the FM-1</th></tr></thead>
@@ -144,7 +144,7 @@
 </article>
 
 <article id="find-your-way" data-group="Start here">
-  <h1 class="display">Find your way</h1>
+  <h1 class="display" data-kana="ガイド">Find your way</h1>
   <p class="sub">Four rules, the same on every page.</p>
   <ol class="steps">
     <li><b>The encoders never change.</b> SELECT the tempo, ALGORITHM the break, PRESETS the pattern.</li>
@@ -174,7 +174,7 @@
 
 <!-- ================================================================================================== play -->
 <article id="the-break" data-group="Play">
-  <h1 class="display">Play the break</h1>
+  <h1 class="display" data-kana="ブレイク">Play the break</h1>
   <p class="sub">Ten of Cyberworm's royalty-free Amens, sixteen slices each on the white keys.</p>
   <div class="shots">
     <figure class="scr"><canvas width="240" height="240" data-shot="screens/m-home-perform.png" role="img" aria-label="HOME, playing"></canvas><figcaption>HOME, playing</figcaption></figure>
@@ -201,7 +201,7 @@
 </article>
 
 <article id="perform" data-group="Play">
-  <h1 class="display">Perform</h1>
+  <h1 class="display" data-kana="パフォーム">Perform</h1>
   <p class="sub">HOME's four knobs, and eleven black keys in two rows.</p>
   <h2 class="title">HOME's knobs</h2>
   <table class="tbl">
@@ -239,7 +239,7 @@
 </article>
 
 <article id="effects" data-group="Play">
-  <h1 class="display">Effects</h1>
+  <h1 class="display" data-kana="エフェクト">Effects</h1>
   <p class="sub">Every effect is under FX: sixteen on the white keys, a chain of four slots, the chip, the sends.</p>
   <h2 class="title">FX › PLAY</h2>
   <p>The white keys are sixteen effects. K1 AMOUNT, K2 RATE, K3 SWEEP, K4 LATCH (on: a press turns one on, the next off). OCT picks the black keys' row.</p>
@@ -262,7 +262,7 @@
 </article>
 
 <article id="the-chip" data-group="Play">
-  <h1 class="display">The chip</h1>
+  <h1 class="display" data-kana="チップ">The chip</h1>
   <p class="sub">After the chain, the sound of a 1990s console's chip: CODEC, VERB, CRUSH, REDUX, SKIP, then OUT. FX four times: PSX.</p>
   <div class="shots">
     <figure class="scr"><canvas width="240" height="240" data-shot="screens/m-fx-psx.png" role="img" aria-label="PSX's four presets"></canvas><figcaption>PRESET</figcaption></figure>
@@ -287,7 +287,7 @@
 
 <!-- ============================================================================================ make a track -->
 <article id="patterns" data-group="Make a track">
-  <h1 class="display">Patterns</h1>
+  <h1 class="display" data-kana="パターン">Patterns</h1>
   <p class="sub">64 patterns. PRESETS picks one; playing, it comes in at the loop's end.</p>
   <table class="tbl">
     <tbody>
@@ -308,7 +308,7 @@
 </article>
 
 <article id="drums" data-group="Make a track">
-  <h1 class="display">BOOM and the drums</h1>
+  <h1 class="display" data-kana="ドラム">BOOM and the drums</h1>
   <p class="sub">A kick, BOOM, under the break; a snare, a hat and a clap. EDIT, then EDIT again.</p>
   <table class="tbl">
     <thead><tr><th>Part</th><th>OCT</th><th>Knobs</th></tr></thead>
@@ -328,7 +328,7 @@
 </article>
 
 <article id="songs" data-group="Make a track">
-  <h1 class="display">Songs</h1>
+  <h1 class="display" data-kana="ソング">Songs</h1>
   <p class="sub">Patterns in a row, with drops and builds. ENV.</p>
   <table class="tbl">
     <thead><tr><th>Part</th><th>Knobs</th></tr></thead>
@@ -348,7 +348,7 @@
 </article>
 
 <article id="mix" data-group="Make a track">
-  <h1 class="display">The mix</h1>
+  <h1 class="display" data-kana="ミックス">The mix</h1>
   <p class="sub">Levels, the master bus and its ducking. LFO. MASTER, the pot, is the volume.</p>
   <table class="tbl">
     <thead><tr><th>Part</th><th>Knobs</th></tr></thead>
@@ -366,7 +366,7 @@
 </article>
 
 <article id="save" data-group="Make a track">
-  <h1 class="display">Save, undo, INIT</h1>
+  <h1 class="display" data-kana="セーブ">Save, undo, INIT</h1>
   <p class="sub">Keep it, take it back, or start from the bare break.</p>
   <table class="tbl">
     <tbody>
@@ -386,7 +386,7 @@
 
 <!-- ============================================================================================= reference -->
 <article id="commands" data-group="Reference">
-  <h1 class="display">Commands</h1>
+  <h1 class="display" data-kana="コマンド">Commands</h1>
   <p class="sub">Every control, alone and with another.</p>
   <table class="tbl cmd">
     <thead><tr><th>Control</th><th>Alone</th><th>Held, or with</th></tr></thead>
@@ -416,7 +416,7 @@
 </article>
 
 <article id="glo" data-group="Reference">
-  <h1 class="display">GLO</h1>
+  <h1 class="display" data-kana="グローバル">GLO</h1>
   <p class="sub">The FM-1 itself: MIDI, the setup, the screen, reset.</p>
   <table class="tbl">
     <thead><tr><th>Part</th><th>Knobs</th></tr></thead>
@@ -435,7 +435,7 @@
 </article>
 
 <article id="credits" data-group="Reference">
-  <h1 class="display">Credits</h1>
+  <h1 class="display" data-kana="クレジット">Credits</h1>
   <p class="sub">AFFINE is open source, MPL-2.0: <a href="https://github.com/InigoHernandez/affine" target="_blank" rel="noopener">github.com/InigoHernandez/affine</a>.</p>
   <p>Built on LOAF BREAKER by FLEXOR and CHOPPAH by Laurens Profittlich, on fm1-base by Charles Vestal and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments).</p>
   <p>Breaks by Dmitriy "Cyberworm" Vasilyev, royalty free. The chip's effects are AFFINE's own code, written from the public PS1 hardware reference psx-spx; only its documented numbers are used (the reverb presets, the resampler's taps).</p>
@@ -445,7 +445,7 @@
 
 <!-- =============================================================================================== updates -->
 <article id="changelog" data-group="Updates">
-  <h1 class="display">Change log</h1>
+  <h1 class="display" data-kana="チェンジログ">Change log</h1>
   <p class="sub">What each update brought, newest first. Pick a kind to see only those.</p>
   <div data-changelog><p>The change log is on <a href="https://github.com/InigoHernandez/affine/blob/main/CHANGELOG.md">GitHub</a>.</p></div>
 </article>
@@ -454,6 +454,7 @@
 </main>
 </div>
 
+<div class="tick tick--ink tick--rev" aria-hidden="true"><div class="tick__run"><p><b>Manual</b><span class="kana">マニュアル</span><i class="chev"></i><b>Slice</b><span class="kana">スライス</span><i class="chev"></i><b>Throw</b><span class="kana">スロー</span><i class="chev"></i><b>Drop</b><span class="kana">ドロップ</span><i class="chev"></i><b>Sound chip</b><span class="kana">サウンドチップ</span><i class="chev"></i><b>FM-1_2815</b><i class="chev"></i></p></div></div>
 <footer class="bar foot">
   <a class="label kofi" href="https://github.com/InigoHernandez/affine" target="_blank" rel="noopener">AFFINE on GitHub</a><span class="label">Manual</span><a class="label kofi" href="https://ko-fi.com/sequencist" target="_blank" rel="noopener">Ko-fi</a>
 </footer>
@@ -461,7 +462,8 @@
 <script src="site.js?v=3"></script>
 <script src="brand.js?v=1"></script>
 <script src="panel.js?v=1"></script>
-<script src="changelog.js?v=3"></script>
-<script src="manual.js?v=2"></script>
+<script src="changelog.js?v=4"></script>
+<script src="manual.js?v=3"></script>
+<script src="marks.js?v=1"></script>
 </body>
 </html>

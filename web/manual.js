@@ -13,10 +13,12 @@
   const TITLE = document.title;
 
   // each page: its breadcrumb (Manual / the group / the page)
-  arts.forEach((a) => {
+  arts.forEach((a, i) => {
     const p = document.createElement("p");
     p.className = "crumb label";
     for (const t of ["Manual", a.dataset.group, $("h1", a).textContent]) p.append(Object.assign(document.createElement("span"), { textContent: t }));
+    // the page's catalogue code at the right (marks.js's grammar: AFF/M01 …)
+    p.append(Object.assign(document.createElement("i"), { className: "crumb__code", textContent: `AFF/M${String(i + 1).padStart(2, "0")}` }));
     a.prepend(p);
   });
 

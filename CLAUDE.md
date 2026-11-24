@@ -100,6 +100,11 @@ the hero (aff.c's title screen in JS); `panel.js` and `play.js` the FM-1 (from f
 its row kept in step both ways: the switch presses FX + OCT on the emulator through `affineEmu.row`, and play.js
 sends `affine:row` when the emulator's own FX + OCT is pressed); `controls.js` 04 Controls, the map: the FM-1 drawn
 with panel.js, every control pressable, a page button's parts stepped as on the FM-1, the real screen for each.
+`marks.js` the printed marks (since 2026-11-24, after The Designers Republic's grammar, never their work or their
+name on the page): `[data-bars]` a barcode drawn from its code, `.tick__run` a running band's words doubled for a
+seamless loop; style.css's "printed marks" block: `.kana` (a system gothic stack, `--kana`), each section's
+`.sec__lbl` (katakana, code `AFF/0n · XXX`, a spec line), `.sticker` on the hero, `.scene::after` the crop marks,
+`.chev` the double chevrons. Every mark is decorative (aria-hidden) and takes the skin's colours.
 `manual.html` + `manual.js` the manual (after MONO2K's: contents on the left, one page at a time by `#id`, the
 simulator's screens, the knob names from main.c's KN_* tables); its change log is `changelog.js`, GENERATED from
 CHANGELOG.md by `tools/changelog_js.py` (web/build.sh runs it; run it alone after a changelog line). CHANGELOG.md's

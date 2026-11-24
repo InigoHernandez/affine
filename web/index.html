@@ -3,7 +3,7 @@
 <!-- AFFINE's site: the firmware itself in the browser (emu/app.wasm, fm1-base's emulator), on MONO2K's grid (one
      12-column grid, the dotted rules; numbered sections) in AFFINE's POLYGON look. style.css, site.js (the skins of the header's switch, dither,
      screens, motion), scene.js (the hero: the floor, the gem, the wordmark), panel.js and play.js (the FM-1),
-     chip.js (the PSX bus, heard), perform.js (the black keys, both rows), controls.js (the controls map); manual.html and manual.js the manual, changelog.js its change log (CHANGELOG.md's). web/build.sh gathers emu/, screens/ and sounds/. -->
+     chip.js (the PSX bus, heard), perform.js (the black keys, both rows), controls.js (the controls map); manual.html and manual.js the manual, changelog.js its change log (CHANGELOG.md's). marks.js the printed marks (barcodes, the running bands). web/build.sh gathers emu/, screens/ and sounds/. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <script>try { const s = +localStorage.getItem("affine.skin"); if (s > 0 && s < 5) document.documentElement.dataset.skin = s; } catch (e) {}</script>
 <link rel="icon" href="gem.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/mono2k-font.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <!-- AFFINE's hover (style.css dg-tear): rows slipping as a disc skips -->
@@ -45,12 +45,15 @@
   <div class="scene" id="scene-box">
     <canvas id="scene" role="img" aria-label="AFFINE: speed stripes into a chrome wordmark, over a floor of sixteen lanes and a turning gem"></canvas>
     <span class="scene__hint" aria-hidden="true">Tap the floor</span>
+    <div class="sticker" aria-hidden="true"><span class="kana">アフィン</span><span class="label">Break chopper</span><span class="label">No. 0.3 · FM-1</span><i class="bars" data-bars="FM-1_2815000300"></i></div>
   </div>
   <div class="hero__sub">
     <p class="hero__line">Jungle breaks on the FM-1's keys, through a PS1-era sound chip.</p>
     <p class="hero__acts"><a class="btn btn--primary" href="#play">Play</a><a class="btn btn--outline" href="#chip">Hear the chip</a><a class="btn btn--outline" href="manual.html">Manual</a><a class="btn btn--outline" href="install/">Install</a></p>
   </div>
 </section>
+
+<div class="tick tick--hot" aria-hidden="true"><div class="tick__run"><p><b>Slice</b><span class="kana">スライス</span><i class="chev"></i><b>Throw</b><span class="kana">スロー</span><i class="chev"></i><b>Drop</b><span class="kana">ドロップ</span><i class="chev"></i><b>Skip</b><span class="kana">スキップ</span><i class="chev"></i><b>Repeat</b><span class="kana">リピート</span><i class="chev"></i><b>16 slices</b><i class="chev"></i><b>22.05 kHz</b><i class="chev"></i><b>No. 0.3</b><i class="chev"></i></p></div></div>
 
 <section class="play" id="play" aria-label="The emulator: AFFINE's firmware running in this page">
   <div class="devwrap">
@@ -108,7 +111,7 @@
 </section>
 
 <section class="sec" id="howto">
-  <p class="sec__n" aria-hidden="true">01</p>
+  <div class="sec__n" aria-hidden="true"><b>01</b><span class="sec__lbl"><span class="kana">プレイ</span><span class="spec label">AFF/01 · PLY<br>44.1 KHZ · 256 FR</span><i class="bars" data-bars="AFF01PLY"></i></span></div>
   <div class="sec__body">
     <h2 class="display stripes">How to play</h2>
     <p class="lede">Space plays the Amen. The keys chop it.</p>
@@ -122,7 +125,7 @@
 </section>
 
 <section class="sec inv" id="chip">
-  <p class="sec__n" aria-hidden="true">02</p>
+  <div class="sec__n" aria-hidden="true"><b>02</b><span class="sec__lbl"><span class="kana">チップ</span><span class="spec label">AFF/02 · CHP<br>22.05 KHZ · SPU</span><i class="bars" data-bars="AFF02CHP"></i></span></div>
   <div class="sec__body">
     <h2 class="display stripes">The chip</h2>
     <p class="lede">Five stages after the break. Tap one.</p>
@@ -152,7 +155,7 @@
 </section>
 
 <section class="sec" id="perform">
-  <p class="sec__n" aria-hidden="true">03</p>
+  <div class="sec__n" aria-hidden="true"><b>03</b><span class="sec__lbl"><span class="kana">パフォーム</span><span class="spec label">AFF/03 · PRF<br>11 + 11 KEYS</span><i class="bars" data-bars="AFF03PRF"></i></span></div>
   <div class="sec__body">
     <h2 class="display stripes">Perform</h2>
     <p class="lede">Eleven black keys, two rows. Hold one.</p>
@@ -182,7 +185,7 @@
 </section>
 
 <section class="sec inv" id="map">
-  <p class="sec__n" aria-hidden="true">04</p>
+  <div class="sec__n" aria-hidden="true"><b>04</b><span class="sec__lbl"><span class="kana">コントロール</span><span class="spec label">AFF/04 · CTL<br>20 CONTROLS</span><i class="bars" data-bars="AFF04CTL"></i></span></div>
   <div class="sec__body">
     <h2 class="display stripes">Controls</h2>
     <p class="lede">The same on every page. Press a control, then press it again.</p>
@@ -208,7 +211,7 @@
 </section>
 
 <section class="sec" id="made">
-  <p class="sec__n" aria-hidden="true">05</p>
+  <div class="sec__n" aria-hidden="true"><b>05</b><span class="sec__lbl"><span class="kana">メイキング</span><span class="spec label">AFF/05 · MKG<br>MPL-2.0</span><i class="bars" data-bars="AFF05MKG"></i></span></div>
   <div class="sec__body">
     <h2 class="display stripes">Making of</h2>
     <p class="lede">A break chopper's fork, a sound chip rebuilt from its public documents.</p>
@@ -234,15 +237,16 @@
 </section>
 
 <section class="sec inv" id="status">
-  <p class="sec__n" aria-hidden="true">06</p>
+  <div class="sec__n" aria-hidden="true"><b>06</b><span class="sec__lbl"><span class="kana">ステータス</span><span class="spec label">AFF/06 · STS<br>FM-1_2815000300</span><i class="bars" data-bars="AFF06STS"></i></span></div>
   <div class="sec__body">
     <h2 class="display stripes">Status</h2>
     <p class="lede">0.3: one way to play every page, every effect under FX. Tested on an FM-1.</p>
-    <p class="hero__acts status__acts"><a class="btn btn--primary" href="install/">Install 0.3</a><a class="btn btn--outline" href="manual.html">Manual</a><a class="btn btn--outline" href="manual.html#changelog">Change log</a><a class="btn btn--outline" href="https://github.com/InigoHernandez/affine/releases" target="_blank" rel="noopener">Release</a><a class="btn btn--outline" href="https://github.com/InigoHernandez/affine" target="_blank" rel="noopener">Source</a><a class="btn btn--outline" href="https://github.com/InigoHernandez/affine/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></p>
+    <p class="hero__acts status__acts"><a class="btn btn--primary" href="install/">Install 0.3</a><a class="btn btn--outline" href="manual.html">Manual</a><a class="btn btn--outline" href="manual.html#changelog">Change log</a><a class="btn btn--outline" href="https://github.com/InigoHernandez/affine/releases" target="_blank" rel="noopener">Release</a><a class="btn btn--outline" href="https://github.com/InigoHernandez/affine" target="_blank" rel="noopener">Source</a></p>
     <p class="credits">Built on LOAF BREAKER by FLEXOR and CHOPPAH by Laurens Profittlich, on fm1-base by Charles Vestal and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments). Breaks by Cyberworm, royalty free. Pixel font: Elektron Pixel Font by savingaurora, adapted (CC BY-SA 4.0).</p>
   </div>
 </section>
 
+<div class="tick tick--ink tick--rev" aria-hidden="true"><div class="tick__run"><p><b>Amen</b><span class="kana">アーメン</span><i class="chev"></i><b>Jungle</b><span class="kana">ジャングル</span><i class="chev"></i><b>Break</b><span class="kana">ブレイク</span><i class="chev"></i><b>Sound chip</b><span class="kana">サウンドチップ</span><i class="chev"></i><b>Clean room</b><span class="kana">クリーンルーム</span><i class="chev"></i><b>FM-1_2815</b><i class="chev"></i></p></div></div>
 <nav class="bar links" aria-label="Sequencist, the author">
   <span class="label">By Sequencist</span>
   <a class="label" href="https://github.com/InigoHernandez" target="_blank" rel="noopener">GitHub</a>
@@ -263,5 +267,6 @@
 <script src="chip.js?v=3"></script>
 <script src="perform.js?v=3"></script>
 <script src="controls.js?v=1"></script>
+<script src="marks.js?v=1"></script>
 </body>
 </html>

@@ -225,7 +225,8 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; 
 .sec { position: relative; z-index: 1; row-gap: var(--s4); padding-top: clamp(var(--s8), 7vw, var(--s12)); padding-bottom: clamp(var(--s8), 7vw, var(--s12)); border-bottom: 1px solid var(--line); }
 .sec::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--s4); background: var(--g-down) 0 0 / 4px var(--s4) repeat-x; image-rendering: pixelated; pointer-events: none; }
 .sec.inv { background: var(--card); }
-.sec__n { grid-column: 1 / span 4; font: 400 calc(var(--pu) * 14) / 0.8 var(--pix); color: var(--ink);
+.sec__n { grid-column: 1 / span 4; align-self: start; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s1) var(--s2); color: var(--ink); }
+.sec__n b { font: 400 calc(var(--pu) * 14) / 0.8 var(--pix);
   background: var(--chrome) 0 0 / 4px calc(var(--pu) * 14) repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   image-rendering: pixelated; }
 .sec__body { grid-column: 5 / span 8; display: grid; gap: var(--s3); align-content: start; }
@@ -469,7 +470,10 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; 
   header.bar > .dev { display: none; }
   .hero__line { grid-column: 1 / -1; }
   .hero__acts { grid-column: 1 / -1; justify-content: flex-start; margin-top: var(--s2); }
-  .sec__n { grid-column: 1 / -1; font-size: calc(var(--pu) * 8); background-size: 4px calc(var(--pu) * 8); }
+  .sec__n { grid-column: 1 / -1; }
+  .sec__n b { font-size: calc(var(--pu) * 8); background-size: 4px calc(var(--pu) * 8); }
+  .sec__n .kana { font-size: 18px; }
+  .sec__n .bars { display: none; }
   .sec__body { grid-column: 1 / -1; }
   :root { --card-pad: var(--s2); }
   .chip__screen, .perf__screen { grid-column: 1 / span 5; }
@@ -511,6 +515,51 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; 
   .brand b { display: none; }
   .subnav { gap: var(--s2); }
 }
+/* ===================================================================== the printed marks (marks.js)
+ * After The Designers Republic's grammar, in AFFINE's own words and colours (their work is the reference, none of it
+ * is used): katakana beside the pixel font, catalogue codes, barcodes, crop marks, a running band of chevrons. Every
+ * mark is decoration (aria-hidden) and takes the skin's colours. */
+:root { --kana: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif; }
+.kana { font: 800 1em / 1.1 var(--kana); letter-spacing: 0.04em; text-transform: none; word-spacing: 0; }
+.bars { display: block; width: calc(var(--bw, 60) * 1.5px); height: var(--s3); color: var(--dim); }
+.bars svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+/* a section's label beside its numeral (under it where the column is narrow): the katakana in a hot block, its
+ * code, its bars */
+.sec__lbl { display: grid; justify-items: start; gap: var(--s05); min-width: 0; padding-bottom: 2px; }
+.sec__n .kana { font-size: clamp(18px, 1.7vw, 26px); padding: 5px var(--s1) 3px; background: var(--hot); color: var(--bg); }
+.sec__n .spec { color: var(--gray); line-height: calc(var(--pu) * 2.25); }
+.sec__n .bars { height: var(--s2); }
+/* the running bands: words and katakana between double chevrons, slow; a pointer on it holds it */
+.tick { position: relative; z-index: 1; overflow: hidden; border-block: 1px solid var(--line); }
+.tick--hot { background: var(--hot); color: var(--bg); border-color: var(--hot); }
+.tick--ink { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tick__run { display: flex; width: max-content; animation: tick 70s linear infinite; }
+.tick--rev .tick__run { animation-direction: reverse; animation-duration: 90s; }
+.tick:hover .tick__run { animation-play-state: paused; }
+@keyframes tick { to { transform: translateX(-50%); } }
+.tick p { display: flex; align-items: center; gap: var(--s15); padding: var(--s1) var(--s15) var(--s1) 0; white-space: nowrap; }
+.tick b { font: var(--label); text-transform: uppercase; font-weight: 400; }
+.tick .kana { font-size: 15px; }
+.chev { flex: 0 0 auto; width: 22px; height: 12px; background: currentColor;
+  -webkit-mask: var(--chev) center / contain no-repeat; mask: var(--chev) center / contain no-repeat; }
+:root { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h4l6 6-6 6H0l6-6zM10 0h4l6 6-6 6h-4l6-6z'/%3E%3C/svg%3E"); }
+/* the hero's label: AFFINE in katakana, its type and number, its bars; crop marks at the scene's corners */
+.sticker { position: absolute; left: var(--s4); bottom: var(--s4); display: grid; gap: 2px; justify-items: start; padding: var(--s15) var(--s15) var(--s1);
+  background: var(--hot); color: var(--bg); pointer-events: none; }
+.sticker .kana { font-size: clamp(20px, 2.4vw, 34px); margin-bottom: 2px; }
+.sticker .label { font-size: calc(var(--pu) * 1.5); line-height: calc(var(--pu) * 2); }
+.sticker .bars { color: var(--bg); height: var(--s2); margin-top: var(--s05); }
+.scene::after { content: ""; position: absolute; inset: var(--s1); pointer-events: none; --cm: color-mix(in srgb, var(--ink) 55%, transparent);
+  background:
+    linear-gradient(var(--cm), var(--cm)) 0 0 / 14px 1px no-repeat, linear-gradient(var(--cm), var(--cm)) 0 0 / 1px 14px no-repeat,
+    linear-gradient(var(--cm), var(--cm)) 100% 0 / 14px 1px no-repeat, linear-gradient(var(--cm), var(--cm)) 100% 0 / 1px 14px no-repeat,
+    linear-gradient(var(--cm), var(--cm)) 0 100% / 14px 1px no-repeat, linear-gradient(var(--cm), var(--cm)) 0 100% / 1px 14px no-repeat,
+    linear-gradient(var(--cm), var(--cm)) 100% 100% / 14px 1px no-repeat, linear-gradient(var(--cm), var(--cm)) 100% 100% / 1px 14px no-repeat; }
+@media (max-width: 640px) {
+  .sticker { left: var(--s2); bottom: var(--s2); padding: var(--s1); }
+  .sticker .label:nth-of-type(2), .sticker .bars { display: none; }
+  .scene::after { inset: var(--s05); }
+}
 /* ===================================================================================== the manual (manual.html)
  * MONO2K's docs: the contents on the grid's first three columns, sticky; one page on columns 5-12 (the sections'
  * body), its breadcrumb, a display title and one line, then tables, the FM-1's screens and cards. A phone: the
@@ -538,6 +587,9 @@ html.manual { scroll-behavior: auto; }   /* (a page swaps at once: a smooth scro
 .doc article > :is(.shots, .cards, .panelfig, .tbl.cmd, .tbl.keys, [data-changelog]) { max-width: none; }
 .noscript-all .doc article + article { margin-top: var(--s12); padding-top: var(--s6); border-top: 3px solid var(--hot); }
 .crumb { display: flex; flex-wrap: wrap; gap: var(--s1); color: var(--gray); }
+.doc h1[data-kana]::after { content: attr(data-kana); display: inline-block; margin-left: var(--s2); padding: 5px var(--s1) 3px; vertical-align: middle;
+  font: 800 clamp(16px, 1.6vw, 24px) / 1.1 var(--kana); letter-spacing: 0.04em; word-spacing: 0; text-transform: none; background: var(--hot); color: var(--bg); }
+.crumb__code { margin-left: auto; font-style: normal; color: var(--dim); }
 .crumb span + span::before { content: "/"; margin-right: var(--s1); color: var(--dim); }
 .doc h1 { margin-top: calc(var(--s1) * -1); }
 .doc .sub { font: 400 clamp(19px, 1.6vw, 22px) / 1.35 var(--text); color: var(--ink); padding-bottom: var(--s3); border-bottom: 3px solid var(--hot); }
