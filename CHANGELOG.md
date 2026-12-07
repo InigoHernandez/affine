@@ -2,6 +2,11 @@
 
 What changed for whoever plays AFFINE, newest first.
 
+## 2026-12-07: the Hub's sounds line
+
+- **Hub:** `fmhub.json`'s `sounds` line names the breaks' source as Rhythm Lab, not its web address: the Hub's
+  check takes no address there.
+
 ## 2026-11-24: printed marks
 
 - **Site:** printed marks on the page and the manual, in the skin's colours: katakana, a catalogue code, a spec

@@ -3,6 +3,16 @@
 window.AFF_KINDS = {"release": "Releases", "play": "Playing", "sound": "Sound", "screen": "Screen", "fixes": "Fixes", "web": "Website", "docs": "Docs"};
 window.AFF_CHANGES = [
  {
+  "date": "2026-12-07",
+  "title": "the Hub's sounds line",
+  "items": [
+   [
+    "docs",
+    "`fmhub.json`'s `sounds` line names the breaks' source as Rhythm Lab, not its web address: the Hub's check takes no address there."
+   ]
+  ]
+ },
+ {
   "date": "2026-11-24",
   "title": "printed marks",
   "items": [
