@@ -5,5 +5,6 @@
   "author": "Sequencist",
   "image": "docs/hub/screen-4x.png",
   "color": "#ff5c28",
-  "sounds": "licensed: Cyberworm's Amen break loops (Dmitriy Vasilyev, Rhythm Lab), royalty free"
+  "sounds": "licensed: Cyberworm's Amen break loops (Dmitriy Vasilyev, Rhythm Lab), royalty free",
+  "verify": "hub-54c1786c"
 }

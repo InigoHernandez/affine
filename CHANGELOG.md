@@ -5,7 +5,8 @@ What changed for whoever plays AFFINE, newest first.
 ## 2026-12-07: the Hub's sounds line
 
 - **Hub:** `fmhub.json`'s `sounds` line names the breaks' source as Rhythm Lab, not its web address: the Hub's
-  check takes no address there.
+  check takes no address there. AFFINE went to the Hub again, and `fmhub.json` carries the Hub's `verify` line, which
+  shows the repository is the sender's.
 
 ## 2026-11-24: printed marks
 
